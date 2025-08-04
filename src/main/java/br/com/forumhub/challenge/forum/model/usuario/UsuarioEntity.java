@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -61,4 +61,13 @@ public class UsuarioEntity implements UserDetails {
     public String getUsername() {
         return this.email;
     }
+
+    public UsuarioEntity(String nome2, String email2, String senhaCriptografada, String perfis2) {
+        this.nome = nome2;
+        this.email = email2;
+        this.password = senhaCriptografada;
+        this.perfis = perfis2;
+    }
+
+    
 }

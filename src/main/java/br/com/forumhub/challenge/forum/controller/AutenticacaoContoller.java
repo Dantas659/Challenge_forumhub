@@ -30,8 +30,8 @@ public class AutenticacaoContoller {
     @PostMapping("/login")
     public ResponseEntity<Object> efetuarLogin(@RequestBody @Valid AutenticacaoDTO autenticacaoDTO) throws UsernameNotFoundException {
 
-        var AuthenticationToken = new UsernamePasswordAuthenticationToken(autenticacaoDTO.email(), autenticacaoDTO.password());
-        var authentication = authenticationManager.authenticate(AuthenticationToken);
+        var authenticationToken = new UsernamePasswordAuthenticationToken(autenticacaoDTO.email(), autenticacaoDTO.password());
+        var authentication = authenticationManager.authenticate(authenticationToken);
 
         var tokenJWT = tokenService.gerarToken((UsuarioEntity) authentication.getPrincipal());
 
